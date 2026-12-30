@@ -13,7 +13,7 @@
     <meta name="author" content="Tejas Prashant Bhagat" />
     <meta name="theme-color" content="#08090B" />
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
-    <link rel="canonical" href="https://tejaspbhagat.github.io/" />
+    <link rel="canonical" href="https://tejasbhagat.pages.dev/" />
 
     <!-- Open Graph / Twitter -->
     <meta property="og:type" content="profile" />
@@ -26,7 +26,7 @@
       content="SAP PI/PO & CPI integration engineer at Tetra Pak. Cloud, security, hardware and gaming in equal measure."
     />
     <meta property="og:image" content="assets/img/me.jpg" />
-    <meta property="og:url" content="https://tejaspbhagat.github.io/" />
+    <meta property="og:url" content="https://tejasbhagat.pages.dev/" />
     <meta property="profile:first_name" content="Tejas" />
     <meta property="profile:last_name" content="Bhagat" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,7 +57,6 @@
         "jobTitle": "SAP Integration Developer",
         "description": "SAP Application Integration Management engineer specialising in SAP PI/PO, SAP CPI and API Management, with a parallel focus on cloud, security and computer hardware.",
         "email": "mailto:tejas.p.bhagat@gmail.com",
-        "telephone": "+91-9096277960",
         "image": "assets/img/me.jpg",
         "worksFor": { "@type": "Organization", "name": "Tetra Pak" },
         "address": {
@@ -298,7 +297,12 @@
               Pune, India · Open to interesting problems
             </p>
             <h1 class="hero__name reveal" id="heroHeading">
-              TEJAS<br />BHAGAT
+              <span class="hero__name-line"
+                ><span class="hero__name-inner">TEJAS</span></span
+              >
+              <span class="hero__name-line"
+                ><span class="hero__name-inner">BHAGAT</span></span
+              >
             </h1>
             <p class="hero__role reveal">
               SAP Integration Developer
@@ -399,6 +403,62 @@
         </div>
       </section>
 
+      <!-- ==================== SIGNAL STRIP ==================== -->
+      <div class="signal" aria-label="Core stack and interests">
+        <p class="sr-only" id="signalLabel"></p>
+        <div class="signal__track" id="signalTrack" aria-hidden="true"></div>
+      </div>
+
+      <!-- ==================== TRACE LAB ==================== -->
+      <section class="trace" id="trace" aria-labelledby="traceHeading">
+        <div class="shell">
+          <div class="trace__panel reveal spotlight" data-accent="lime">
+            <div class="trace__head">
+              <div>
+                <p class="mono-label"><span class="mono-num">//</span> Trace lab</p>
+                <h2 class="trace__title" id="traceHeading">
+                  Follow a packet. Or break it.
+                </h2>
+                <p class="trace__sub">
+                  A simplified SAP → bank acknowledgement path. Click a hop to
+                  inspect it, run a clean trace, or inject a failure and watch
+                  how it gets diagnosed.
+                </p>
+              </div>
+              <div class="trace__actions">
+                <button class="btn btn--primary" id="traceRun" type="button">
+                  Run trace
+                </button>
+                <button class="btn btn--ghost trace__break" id="traceBreak" type="button">
+                  Break it
+                </button>
+              </div>
+            </div>
+            <div
+              class="trace__flow"
+              id="traceFlow"
+              role="list"
+              aria-label="Integration hops"
+            ></div>
+            <div class="trace__footer">
+              <div
+                class="trace__log"
+                id="traceLog"
+                role="log"
+                aria-live="polite"
+                aria-label="Trace log"
+              ></div>
+              <div class="trace__detail" id="traceDetail" aria-live="polite">
+                <p class="mono-label">Hop inspector</p>
+                <p class="trace__detail-text">
+                  Select any hop above to see what happens there.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ==================== ABOUT ==================== -->
       <section class="section" id="about" aria-labelledby="aboutHeading">
         <div class="shell">
@@ -481,6 +541,17 @@
             </p>
           </header>
           <div class="interests__grid" id="interestsGrid"></div>
+
+          <div class="bench reveal">
+            <div class="bench__head">
+              <p class="mono-label">On the bench</p>
+              <p class="bench__intro">
+                What I'm learning, breaking and building when the day job
+                closes.
+              </p>
+            </div>
+            <div class="bench__list" id="benchList"></div>
+          </div>
         </div>
       </section>
 
@@ -495,6 +566,11 @@
               <h2 class="section__title" id="projectsHeading">
                 Things shipped.
               </h2>
+              <p class="section__lede">
+                Selected work from the SAP landscape and a few personal builds.
+                Open “Read the trace” on the enterprise cards for the short
+                version of how each one moved.
+              </p>
             </div>
             <div
               class="filters"
@@ -526,6 +602,10 @@
               <h2 class="section__title" id="certsHeading">
                 Twelve, and counting.
               </h2>
+              <p class="section__lede">
+                Filter the wall, open any credential — then try the Badge Hunt
+                mini game below.
+              </p>
             </div>
             <div
               class="filters"
@@ -545,6 +625,33 @@
               >Cloud Skills Boost</a
             >.
           </p>
+
+          <!-- Mini game: Badge Hunt -->
+          <div class="game reveal" id="badgeGame" data-accent="lime">
+            <div class="game__head">
+              <div>
+                <p class="mono-label">Mini game · Badge Hunt</p>
+                <h3 class="game__title" id="gameTitle">
+                  Think you know the shelf?
+                </h3>
+              </div>
+              <div class="game__hud" aria-label="Game status">
+                <span class="game__stat">Round <b id="gameRound">1 / 5</b></span>
+                <span class="game__stat">Score <b id="gameScore">0</b></span>
+                <span class="game__stat">Streak <b id="gameStreak">0</b></span>
+              </div>
+            </div>
+            <div class="game__body" id="gameBody"></div>
+            <div class="game__foot">
+              <p class="game__note">
+                Five quick rounds. Every answer is a real credential from the
+                wall above.
+              </p>
+              <button class="game__reset" id="gameReset" type="button">
+                Restart
+              </button>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -596,23 +703,6 @@
                 </svg>
                 <span class="mono-label">Email</span>
                 <strong data-bind="email">—</strong>
-              </a>
-              <a class="contact-card" id="phoneCard" href="#">
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.6"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6 2.8h3l1.6 4-2 1.4a11 11 0 0 0 5.2 5.2l1.4-2 4 1.6v3a2 2 0 0 1-2.2 2A17.6 17.6 0 0 1 4.8 5 2 2 0 0 1 6 2.8Z"
-                  />
-                </svg>
-                <span class="mono-label">Phone</span>
-                <strong data-bind="phone">—</strong>
               </a>
               <div class="contact-card contact-card--static">
                 <svg
@@ -752,7 +842,10 @@
           </svg>
           <span class="wordmark__text">TRACLET</span>
         </a>
-        <p class="footer__copy mono">© 2026 Tejas Bhagat</p>
+        <p class="footer__copy mono">
+          © <span id="footerYear">2026</span> Tejas Bhagat · Pune, IN
+          <span class="footer__time" id="localTime"></span>
+        </p>
         <div class="footer__socials">
           <a data-bind="github" href="#" target="_blank" rel="noopener"
             >GitHub</a
@@ -770,370 +863,5 @@
 
     <script src="assets/data/content.js"></script>
     <script src="assets/js/main.js" defer></script>
-    <script data-pplx-inline-edit>
-      (function () {
-        if (window === window.top) return;
-
-        const allowedParentOrigins = [
-          "https://www.perplexity.ai",
-          "https://perplexity.ai",
-          "https://testing.perplexity.ai",
-          "https://staging.perplexity.ai",
-          "https://*.preview.i.perplexity.ai",
-          "http://perplexity.localhost",
-          "http://localhost:1420",
-          "http://127.0.0.1:1420",
-          "http://localhost:3000",
-          "http://127.0.0.1:3000",
-          "http://localhost:5173",
-          "http://127.0.0.1:5173",
-        ];
-        const MAX_FONT_BYTES = 500 * 1024;
-        const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
-        let scrollForwarding = false;
-        let scrollRaf = 0;
-        let trustedTopOrigin = null;
-
-        // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
-        // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
-        // across multiple labels.
-        function matchesAllowedOrigin(origin) {
-          if (!origin) return false;
-          for (const entry of allowedParentOrigins) {
-            if (!entry.includes("*")) {
-              if (entry === origin) return true;
-              continue;
-            }
-            const pattern = new RegExp(
-              "^" +
-                entry
-                  .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
-                  .replace(/\*/g, "[^.]+") +
-                "$",
-            );
-            if (pattern.test(origin)) return true;
-          }
-          return false;
-        }
-
-        // Trust decision: when the sender is same-origin-visible (event.origin is a
-        // real origin like https://www.perplexity.ai) we trust event.origin directly.
-        // When event.origin is "null" (opaque broker srcdoc), we fall back to the
-        // broker's stamped `parentOrigin` to identify the top window. The fallback
-        // is claim-only — we rely on the browser's native `targetOrigin` enforcement
-        // on the response path (see postToTrustedTop) to ensure replies can't be
-        // delivered to anyone but the actual top window of that claimed origin.
-        function getTrustedParentOrigin(event) {
-          const forwardedParentOrigin =
-            typeof event.data.parentOrigin === "string"
-              ? event.data.parentOrigin
-              : null;
-          const parentOrigin =
-            event.origin === "null" ? forwardedParentOrigin : event.origin;
-          return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
-        }
-
-        // All responses go to window.top with targetOrigin = the allowlisted origin.
-        // An attacker that iframes us inside their own null-origin broker can claim
-        // any parentOrigin they like, but the browser will drop the reply whenever
-        // the real top's origin doesn't match — so the screenshot never leaves.
-        function postToTrustedTop(message) {
-          if (!trustedTopOrigin) return;
-          try {
-            window.top.postMessage(message, trustedTopOrigin);
-          } catch (_error) {}
-        }
-
-        function inlineAll(original, clone) {
-          if (original.nodeType !== 1 || clone.nodeType !== 1) return;
-
-          try {
-            const computedStyle = getComputedStyle(original);
-            // cssText on a computed style is the serialized declaration in modern
-            // Chromium/Safari — a single read beats enumerating ~400 longhand
-            // properties. Firefox returns "" here, so we fall back on empty.
-            const serialized = computedStyle.cssText;
-            if (serialized) {
-              clone.style.cssText = serialized;
-            } else {
-              const parts = new Array(computedStyle.length);
-              for (let index = 0; index < computedStyle.length; index += 1) {
-                const property = computedStyle[index];
-                parts[index] =
-                  `${property}:${computedStyle.getPropertyValue(property)};`;
-              }
-              clone.style.cssText = parts.join("");
-            }
-          } catch (_error) {}
-
-          const originalChildren = original.children;
-          const clonedChildren = clone.children;
-          for (
-            let index = 0;
-            index < originalChildren.length && index < clonedChildren.length;
-            index += 1
-          ) {
-            inlineAll(originalChildren[index], clonedChildren[index]);
-          }
-        }
-
-        function extractFontUrl(srcValue) {
-          const matches = [
-            ...srcValue.matchAll(
-              /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
-            ),
-          ];
-          if (matches.length === 0) return null;
-          const woff2 = matches.find(
-            (m) => m[2] && m[2].toLowerCase().includes("woff2"),
-          );
-          if (woff2) return woff2[1];
-          const woff = matches.find(
-            (m) => m[2] && m[2].toLowerCase().includes("woff"),
-          );
-          if (woff) return woff[1];
-          return matches[0][1];
-        }
-
-        // Cache resolved font URL -> data URI across captures. Fonts on a page
-        // essentially never change, and a batch run emits multiple captures back to
-        // back — without this we'd refetch + re-base64 every time.
-        const fontDataUriCache = new Map();
-        const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
-
-        async function fetchAsDataUri(url) {
-          if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
-          let dataUri = null;
-          try {
-            const response = await fetch(url, {
-              mode: "cors",
-              credentials: "omit",
-            });
-            if (response.ok) {
-              const blob = await response.blob();
-              if (blob.size <= MAX_FONT_BYTES) {
-                dataUri = await new Promise((resolve) => {
-                  const reader = new FileReader();
-                  reader.onloadend = () =>
-                    resolve(
-                      typeof reader.result === "string" ? reader.result : null,
-                    );
-                  reader.onerror = () => resolve(null);
-                  reader.readAsDataURL(blob);
-                });
-              }
-            }
-          } catch (_error) {
-            dataUri = null;
-          }
-          fontDataUriCache.set(url, dataUri);
-          return dataUri;
-        }
-
-        function collectFontFaceRuleTexts() {
-          const rules = [];
-          for (const sheet of document.styleSheets) {
-            let cssRules;
-            try {
-              cssRules = sheet.cssRules;
-            } catch (_error) {
-              continue;
-            }
-            if (!cssRules) continue;
-            for (const rule of cssRules) {
-              const cssText = rule.cssText || "";
-              if (cssText.startsWith("@font-face")) rules.push(cssText);
-            }
-          }
-          return rules;
-        }
-
-        async function buildInlinedFontCss() {
-          const ruleTexts = collectFontFaceRuleTexts();
-          if (ruleTexts.length === 0) return null;
-
-          const resolved = ruleTexts.map((cssText) => {
-            if (!SRC_DECLARATION_RE.test(cssText)) return null;
-            const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
-            if (!srcMatch) return null;
-            const url = extractFontUrl(srcMatch[1]);
-            if (!url) return null;
-            try {
-              return { cssText, url: new URL(url, document.baseURI).href };
-            } catch (_error) {
-              return null;
-            }
-          });
-
-          const dataUris = await Promise.all(
-            resolved.map((entry) =>
-              entry ? fetchAsDataUri(entry.url) : Promise.resolve(null),
-            ),
-          );
-
-          const inlined = [];
-          let totalBytes = 0;
-          for (let index = 0; index < resolved.length; index += 1) {
-            const entry = resolved[index];
-            const dataUri = dataUris[index];
-            if (!entry || !dataUri) continue;
-            const approxBytes = dataUri.length * 0.75;
-            if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
-            totalBytes += approxBytes;
-            inlined.push(
-              entry.cssText.replace(
-                SRC_DECLARATION_RE,
-                `src: url("${dataUri}")`,
-              ),
-            );
-          }
-          return inlined.length > 0 ? inlined.join("\n") : null;
-        }
-
-        function stripExternal(clone) {
-          const images = clone.querySelectorAll("img");
-          for (let index = 0; index < images.length; index += 1) {
-            const src = images[index].getAttribute("src");
-            if (src && !src.startsWith("data:"))
-              images[index].removeAttribute("src");
-          }
-
-          const elements = clone.querySelectorAll("*");
-          for (let index = 0; index < elements.length; index += 1) {
-            const style = elements[index].style.cssText;
-            if (style && style.includes("url(")) {
-              elements[index].style.cssText = style.replace(
-                /url\(["']?(?!data:)[^)"']*["']?\)/gi,
-                "none",
-              );
-            }
-          }
-        }
-
-        function emitScroll() {
-          scrollRaf = 0;
-          if (!scrollForwarding) return;
-          postToTrustedTop({
-            type: "INLINE_EDIT_SCROLL",
-            scrollX: window.scrollX,
-            scrollY: window.scrollY,
-          });
-        }
-
-        window.addEventListener(
-          "scroll",
-          function () {
-            if (!scrollForwarding || scrollRaf) return;
-            scrollRaf = requestAnimationFrame(emitScroll);
-          },
-          { passive: true, capture: true },
-        );
-
-        async function handleCaptureRequest(event) {
-          const requestId = event.data.requestId;
-          const scrollX = window.scrollX;
-          const scrollY = window.scrollY;
-          const width = window.innerWidth;
-          const height = window.innerHeight;
-
-          function postResult(dataUrl) {
-            postToTrustedTop({
-              type: "INLINE_EDIT_SCREENSHOT_RESULT",
-              requestId,
-              dataUrl,
-              scrollX,
-              scrollY,
-            });
-          }
-
-          try {
-            // Wait for any pending web fonts to resolve so both inline metrics and
-            // the @font-face inlining below see the same loaded faces.
-            if (document.fonts && document.fonts.ready) {
-              try {
-                await document.fonts.ready;
-              } catch (_error) {}
-            }
-
-            const clone = document.documentElement.cloneNode(true);
-            inlineAll(document.documentElement, clone);
-
-            const removedNodes = clone.querySelectorAll(
-              'script,link[rel="stylesheet"],style',
-            );
-            for (let index = 0; index < removedNodes.length; index += 1) {
-              removedNodes[index].remove();
-            }
-
-            stripExternal(clone);
-
-            // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
-            // can resolve them — external font URLs aren't fetched during
-            // foreignObject rendering, which would otherwise force a fallback face
-            // and change text metrics.
-            const inlinedFontCss = await buildInlinedFontCss();
-            if (inlinedFontCss) {
-              const styleEl = document.createElement("style");
-              styleEl.textContent = inlinedFontCss;
-              const head = clone.querySelector("head");
-              if (head) head.appendChild(styleEl);
-              else clone.insertBefore(styleEl, clone.firstChild);
-            }
-
-            const html = new XMLSerializer().serializeToString(clone);
-            const svg =
-              `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
-              '<foreignObject width="100%" height="100%">' +
-              `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
-              `<div style="position:relative;left:-${scrollX}px;top:-${scrollY}px">` +
-              html +
-              "</div></div></foreignObject></svg>";
-            const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-            const image = new Image();
-            image.onload = function () {
-              const canvas = document.createElement("canvas");
-              canvas.width = width;
-              canvas.height = height;
-              canvas.getContext("2d").drawImage(image, 0, 0);
-              postResult(canvas.toDataURL("image/png"));
-            };
-            image.onerror = function () {
-              postResult(null);
-            };
-            image.src = svgUrl;
-          } catch (_error) {
-            postResult(null);
-          }
-        }
-
-        window.addEventListener("message", function (event) {
-          if (!event.data) return;
-          // Only accept messages from the direct parent frame. Blocks sibling /
-          // unrelated-window postMessage senders that could otherwise reach us.
-          if (event.source !== window.parent) return;
-
-          const trustedParentOrigin = getTrustedParentOrigin(event);
-          if (!trustedParentOrigin) return;
-          trustedTopOrigin = trustedParentOrigin;
-
-          if (event.data.type === "INLINE_EDIT_SCROLL_START") {
-            scrollForwarding = true;
-            emitScroll();
-            return;
-          }
-
-          if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
-            scrollForwarding = false;
-            if (scrollRaf) cancelAnimationFrame(scrollRaf);
-            scrollRaf = 0;
-            return;
-          }
-
-          if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
-
-          handleCaptureRequest(event);
-        });
-      })();
-    </script>
   </body>
 </html>

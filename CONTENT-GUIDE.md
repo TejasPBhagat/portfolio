@@ -38,6 +38,12 @@ is the order on the page):
       year: "2026",
       category: "Enterprise",        // must be exactly: Enterprise | Automation | Personal
       description: "One or two sentences about what it does and why it mattered.",
+      schematic: ["SAP ECC", "PI/PO", "Bank endpoint"], // optional flow strip on the card
+      caseStudy: {                    // optional "Read the trace" drawer
+        problem: "What was broken or needed.",
+        action: "What you did about it.",
+        result: "What changed afterwards."
+      },
       tags: ["SAP CPI", "Groovy"],   // small chips under the description
       link: ""                       // full https:// URL, or leave "" for no link
     },
@@ -45,6 +51,9 @@ is the order on the page):
 
 - `category` **must** be one of `Enterprise`, `Automation`, `Personal`.
   Those are the filter buttons, and the counts update automatically.
+- `schematic` and `caseStudy` are optional. Leave them out (or delete the lines) and
+  the card simply shows its description and tags, like the personal projects do.
+  Keep each `schematic` entry short (2–5 words) so the flow strip wraps nicely on phones.
 - If you invent a new category name, add it in `assets/js/main.js` where it says
   `categories: ["Enterprise", "Automation", "Personal"]` — otherwise the card will
   only show under **All**.
@@ -64,11 +73,49 @@ Delete the whole block from the opening `{` to the closing `},` including the co
 Find `certifications: [` and paste:
 
 ```js
-    { name: "Certification name", issuer: "Who issued it", category: "Cloud", link: "" },
+    { name: "Certification name", issuer: "Who issued it", category: "Cloud", link: "assets/img/certificates/file.pdf" },
 ```
 
-`category` must be exactly one of: `Cloud`, `Security`, `Linux`, `Other`.
-The filter buttons and their counts update themselves.
+`category` must be exactly one of: `SAP` (red), `Cloud`, `Security`, `Linux`, `Other`.
+The filter buttons and their counts update themselves. For an external badge (like
+Credly), paste the full `https://...` link instead of a local PDF path.
+
+The **Badge Hunt** mini game at the bottom of the Certifications section builds its
+five questions automatically from this same list — no extra editing needed. Add,
+remove or rename a certification and the game picks it up on the next page load.
+Keep at least four entries so the multiple-choice options stay varied.
+
+---
+
+## 2b. Trace lab (hero → bank path)
+
+The interactive "Follow a packet. Or break it." panel is driven by the `trace:` block
+in `content.js`:
+
+```js
+  trace: {
+    packet: "INVOICE → PAIN.002 ACK",
+    hops: [ { id, label, role, ok, note }, ... ],   // how packet inspection + "Run trace" narrates each hop
+    failures: [ { hop, code, message, fix }, ... ]   // what "Break it" injects; hop must match a hop id
+  },
+```
+
+- `hops` should stay in order — the packet animates left to right (top to bottom on phones).
+- Each failure's `hop` must be the `id` of one of the hops above (for example `as2`).
+- Pressing **Run trace** after a failure replays the path with "Fix applied" at the top.
+- Keep `label` short; the card is narrow on mobile.
+
+---
+
+## 2c. Impact ledger and "On the bench"
+
+- **Impact ledger** (the four numbers under the hero) lives in `profile.stats`:
+  `{ value: 900, suffix: "+", label: "Stuck bank files cleared", note: "..." }`.
+  `value` animates up from zero; `suffix` is appended as-is (use `""` for none).
+  `note` is optional.
+- **On the bench** entries live in the `bench: [ ... ]` list under Interests:
+  `{ period, tag, accent, title, detail }`. `accent` can be `lime`, `amber`, `cyan`
+  or `red` — it only changes the colour of the period label.
 
 ---
 
@@ -78,13 +125,12 @@ In the `profile:` block near the top of `content.js`:
 
 ```js
     email: "tejas.p.bhagat@gmail.com",
-    phone: "+91 9096277960",
     location: "Pimple Saudagar, Pune, Maharashtra 411027, India",
     locationShort: "Pune, Maharashtra, India",
 ```
 
 Changing `email` updates the email card, the footer link **and** the contact form's
-mailto target. Changing `phone` updates the phone card and its tap-to-call link.
+mailto target. The phone number was intentionally removed from the public site.
 
 Social links live just below in the `links:` block:
 
@@ -124,7 +170,9 @@ edit `object-position: 50% 22%;` in `assets/css/style.css` (search for `.portrai
 | What | Where |
 | --- | --- |
 | Hero rotating words | `profile.rotatingWords` in `content.js` |
-| The three hero numbers | `profile.stats` in `content.js` |
+| The four hero impact numbers | `profile.stats` in `content.js` (see §2c) |
+| Trace lab hops / failures | `trace` in `content.js` (see §2b) |
+| "On the bench" log | `bench: [ ... ]` in `content.js` (see §2c) |
 | Job history | `experience: [ ... ]` in `content.js` — set `featured: true` for a heavier card |
 | Skill chips | `skills: [ ... ]` in `content.js` |
 | The four obsessions | `interests: [ ... ]` — `icon` must be `terminal`, `cloud`, `chip` or `gamepad` |

@@ -17,8 +17,10 @@ between visits when the browser allows it).
 
 ## Sections
 
-Hero · About · Experience (timeline) · Skills · Interests · Projects (filterable) ·
-Certifications (filterable) · Education · Contact (mailto form) · Footer
+Hero + impact ledger · Trace lab (interactive packet path) · About · Experience
+(timeline) · Skills · Interests + On the bench · Projects (filterable, with
+schematic + "Read the trace" case studies) · Certifications (filterable + Badge
+Hunt mini game) · Education · Contact (mailto form) · Footer
 
 ---
 
@@ -45,14 +47,15 @@ portfolio-v2/
 
 ```js
 window.SITE_DATA = {
-  profile, links, experience, skills,
-  interests, projects, certifications, education
+  profile, links, trace, experience, skills,
+  interests, bench, projects, certifications, education
 };
 ```
 
-`main.js` reads that object and renders the experience timeline, skills clusters,
-interests grid, projects, certifications and education at page load. Adding a
-project or certification means appending one object to an array — no HTML edits.
+`main.js` reads that object and renders the impact ledger, trace lab, experience
+timeline, skills clusters, interests grid, bench log, projects, certifications,
+Badge Hunt game and education at page load. Adding a project or certification
+means appending one object to an array — no HTML edits.
 Each array has a commented template above it showing every field.
 
 See **CONTENT-GUIDE.md** for step-by-step, non-technical instructions.

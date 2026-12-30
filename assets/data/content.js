@@ -28,21 +28,84 @@ window.SITE_DATA = {
     // The words that cycle in the hero, in order.
     rotatingWords: ["Hacking", "Cloud", "Computer Internals", "SAP Integration", "Gaming"],
     email: "tejas.p.bhagat@gmail.com",
-    phone: "+91 9096277960",
     location: "Pimple Saudagar, Pune, Maharashtra 411027, India",
     locationShort: "Pune, Maharashtra, India",
     degree: "B.E. Electronics & Telecommunication",
     currentRole: "SAP Application Integration Management, Tetra Pak",
     focus: "SAP PI/PO · CPI · API Management",
+    now: "SAP CPI · Joule Studio · AI-assisted integration",
     offHours: "Gaming · Trekking · Bike Riding · Photography",
     photo: "assets/img/me.jpg",
     photoAlt:
       "Black-and-white portrait of Tejas Bhagat, SAP integration consultant, looking towards the camera.",
-    // Small stat strip under the hero. Value can end in + or any suffix.
+    // Signal strip words that scroll under the hero.
+    ticker: [
+      "SAP PI/PO", "SAP CPI", "API Management", "EDI / B2B", "AS2", "ISO 20022",
+      "Groovy", "XSLT", "AWS", "GCP", "Azure", "Security Research", "Hardware", "Gaming"
+    ],
+    // Impact ledger under the hero. `value` counts up; add a short `note` for context.
     stats: [
-      { value: 2, suffix: "+", label: "Years at Tetra Pak" },
-      { value: 12, suffix: "", label: "Certifications" },
-      { value: 4, suffix: "", label: "Obsessions" }
+      { value: 900, suffix: "+", label: "Stuck bank files cleared", note: "Restored processing and delivery into SAP ECC." },
+      { value: 13, suffix: "h", label: "Mean time to resolve", note: "Down from roughly 40 hours after a ServiceNow dashboard push." },
+      { value: 3, suffix: "", label: "ISO 20022 versions", note: "PAIN.002 acknowledgement mapping across v3, v9 and v10." },
+      { value: 12, suffix: "", label: "Certifications", note: "SAP, cloud, security, Linux and databases." }
+    ]
+  },
+
+  /* --------------------------------------------------------------------------
+     1b. TRACE LAB — the interactive packet path under the hero
+     -------------------------------------------------------------------------- */
+  trace: {
+    packet: "INVOICE → PAIN.002 ACK",
+    hops: [
+      {
+        id: "ecc",
+        label: "SAP ECC",
+        role: "Source / target",
+        ok: "Document picked up and queued",
+        note: "Emits the business document, and receives the bank acknowledgement back into the SAP landscape."
+      },
+      {
+        id: "po",
+        label: "SAP PI/PO",
+        role: "Mapping",
+        ok: "ESR mapping valid, channel selected",
+        note: "ESR message mapping, adapter channel selection and routing. XML structure and field values are checked here."
+      },
+      {
+        id: "as2",
+        label: "AS2 / EDI",
+        role: "Transport",
+        ok: "Signature and certificate check passed",
+        note: "Signs, encrypts and exchanges the payload with the partner. Certificates and MDNs live at this hop."
+      },
+      {
+        id: "bank",
+        label: "Bank endpoint",
+        role: "Partner",
+        ok: "PAIN.002 acknowledgement returned",
+        note: "Processes the payment instruction and returns the PAIN.002 acknowledgement."
+      }
+    ],
+    failures: [
+      {
+        hop: "as2",
+        code: "CERT-EXPIRED",
+        message: "AS2 handshake refused — the certificate chain expired.",
+        fix: "Renew the certificate, update the AS2 channel, replay the payload."
+      },
+      {
+        hop: "po",
+        code: "MAP-MISMATCH",
+        message: "PAIN.002 mapping returned an empty control total.",
+        fix: "Patch the ESR mapping, retest across the supported message versions, redeploy."
+      },
+      {
+        hop: "bank",
+        code: "MDN-TIMEOUT",
+        message: "No MDN came back from the partner endpoint before timeout.",
+        fix: "Check DMZ and firewall rules, confirm the partner endpoint, resend."
+      }
     ]
   },
 
@@ -254,6 +317,44 @@ window.SITE_DATA = {
   ],
 
   /* --------------------------------------------------------------------------
+     5b. ON THE BENCH — what's currently being learned / broken / built
+     -------------------------------------------------------------------------- */
+  bench: [
+    {
+      period: "Now",
+      tag: "Learning",
+      accent: "red",
+      title: "SAP Joule Studio + AI-assisted integration",
+      detail:
+        "Certified Joule Studio developer, exploring where AI agents fit into SAP integration work without adding noise."
+    },
+    {
+      period: "2026",
+      tag: "Language",
+      accent: "amber",
+      title: "Deutsch, A1",
+      detail:
+        "Learning the basics deliberately. Not a working language yet — just the start of the road."
+    },
+    {
+      period: "Ongoing",
+      tag: "Security",
+      accent: "lime",
+      title: "CTF labs and security practice",
+      detail:
+        "Top 7% in a TryHackMe Capture-the-Flag; application security and network puzzles stay on the bench."
+    },
+    {
+      period: "2023",
+      tag: "Hackathon",
+      accent: "cyan",
+      title: "5G & Beyond Hackathon",
+      detail:
+        "Top 40 teams working on a 5G concept — hardware, networking and telecom all in the same room."
+    }
+  ],
+
+  /* --------------------------------------------------------------------------
      6. PROJECTS — category must be one of: Enterprise | Automation | Personal
      -------------------------------------------------------------------------- */
   /* TEMPLATE — copy this block and paste it into the list below:
@@ -275,6 +376,15 @@ window.SITE_DATA = {
       category: "Enterprise",
       description:
         "Country-compliance electronic invoicing across SAP and government / partner endpoints.",
+      schematic: ["SAP ECC", "PI/PO + CPI", "Compliance endpoints"],
+      caseStudy: {
+        problem:
+          "Country-compliance e-invoicing: XML, certificates, adapters and external endpoints all have to agree.",
+        action:
+          "Worked the interfaces end to end — mapping logic, adapter channels, certificates and incident triage across SAP PI/PO and CPI.",
+        result:
+          "Compliance documents kept moving between SAP and government / partner endpoints."
+      },
       tags: ["SAP CPI", "PI/PO", "Compliance"],
       link: ""
     },
@@ -284,6 +394,15 @@ window.SITE_DATA = {
       year: "2025–26",
       category: "Enterprise",
       description: "Secure data exchange interfaces with stock-exchange systems.",
+      schematic: ["SAP ECC", "SAP PI/PO", "SFTP / Exchange"],
+      caseStudy: {
+        problem:
+          "Secure data exchange with stock-exchange systems, where transport and certificates matter as much as the mapping.",
+        action:
+          "Built and troubleshot SAP PI/PO interfaces over SFTP and file-based channels, including connectivity and certificate checks.",
+        result:
+          "Reliable, monitored exchange between SAP and stock-exchange systems."
+      },
       tags: ["SAP PI/PO", "SFTP", "Security"],
       link: ""
     },
@@ -294,6 +413,15 @@ window.SITE_DATA = {
       category: "Automation",
       description:
         "Automated monitoring and renewal of integration certificates, removing manual expiry risk.",
+      schematic: ["Certificate expiry", "Groovy monitor", "Renewal workflow"],
+      caseStudy: {
+        problem:
+          "Expired certificates break integrations quietly — usually at the worst possible moment.",
+        action:
+          "Automated monitoring and renewal of integration certificates, with Groovy handling the repetitive checks.",
+        result:
+          "Manual expiry risk removed from the renewal loop."
+      },
       tags: ["Automation", "Groovy", "PKI"],
       link: ""
     },
@@ -304,6 +432,15 @@ window.SITE_DATA = {
       category: "Enterprise",
       description:
         "A continuous stream of enhancement requests: message mapping changes, new channels and interface fixes.",
+      schematic: ["ISO 20022 PAIN.002", "ESR mapping", "SAP ECC"],
+      caseStudy: {
+        problem:
+          "Bank acknowledgements (PAIN.002) shifted across ISO 20022 versions, and 900+ files were stuck.",
+        action:
+          "Built ESR mapping enhancements across v3, v9 and v10, then restored processing of the stuck banking acknowledgements.",
+        result:
+          "Acknowledgements flowed into SAP ECC again."
+      },
       tags: ["XSLT", "Message Mapping", "Groovy"],
       link: ""
     },
@@ -338,39 +475,44 @@ window.SITE_DATA = {
   ],
 
   /* --------------------------------------------------------------------------
-     7. CERTIFICATIONS — category must be one of: Cloud | Security | Linux | Other
+     7. CERTIFICATIONS — category must be one of: SAP | Cloud | Security | Linux | Other
      -------------------------------------------------------------------------- */
   /* TEMPLATE — copy this block and paste it into the list below:
      {
        name: "Certification name",
        issuer: "Who issued it",
-       category: "Cloud",                 // Cloud | Security | Linux | Other
+       category: "Cloud",                 // SAP | Cloud | Security | Linux | Other
        link: ""                            // leave "" for no link
      },
   */
   certifications: [
-    { name: "Multi-Cloud Network Associate", issuer: "Aviatrix", category: "Cloud", link: "assets\\img\\certificates\\cloud-1.pdf" },
+    {
+      name: "SAP Certified – Joule Studio Developer",
+      issuer: "SAP",
+      category: "SAP",
+      link: "https://www.credly.com/earner/earned/badge/2fe86077-59fc-4434-a03c-bc20dafff188"
+    },
+    { name: "Multi-Cloud Network Associate", issuer: "Aviatrix", category: "Cloud", link: "assets/img/certificates/cloud-1.pdf" },
     {
       name: "Oracle Cloud Infrastructure Foundations Associate",
       issuer: "Oracle",
       category: "Cloud",
-      link: "assets\\img\\certificates\\cloud-3.pdf"
+      link: "assets/img/certificates/cloud-3.pdf"
     },
-    { name: "Cloud Practitioner Essentials", issuer: "AWS", category: "Cloud", link: "assets\\img\\certificates\\cloud-2.pdf" },
+    { name: "Cloud Practitioner Essentials", issuer: "AWS", category: "Cloud", link: "assets/img/certificates/cloud-2.pdf" },
     {
       name: "Certified AppSec Practitioner (CAP)",
       issuer: "The SecOps Group",
       category: "Security",
-      link: "assets\\img\\certificates\\cybersecurity-4.pdf"
+      link: "assets/img/certificates/cybersecurity-4.pdf"
     },
-    { name: "MongoDB Basic Fundamentals", issuer: "MongoDB", category: "Other", link: "assets\\img\\certificates\\database-1.jpg" },
-    { name: "Python Basic", issuer: "HackerRank", category: "Other", link: "assets\\img\\certificates\\code-1.pdf" },
-    { name: "NDG Linux Essentials", issuer: "Cisco", category: "Linux", link: "assets\\img\\certificates\\linux-1.pdf" },
-    { name: "Vulnerability Management", issuer: "Qualys", category: "Security", link: "assets\\img\\certificates\\cybersecurity-1.pdf" },
-    { name: "Cybersecurity Virtual Experience", issuer: "Mastercard", category: "Security", link: "assets\\img\\certificates\\cybersecurity-2.pdf" },
-    { name: "Network Security Associate 1", issuer: "Fortinet", category: "Security", link: "assets\\img\\certificates\\cybersecurity-3.pdf" },
-    { name: "Information Security Associate", issuer: "SkillFront", category: "Security", link: "assets\\img\\certificates\\linux-2.pdf" },
-    { name: "Introduction to Cybersecurity", issuer: "Cisco", category: "Security", link: "assets\\img\\certificates\\linux-3.pdf" }
+    { name: "MongoDB Basic Fundamentals", issuer: "MongoDB", category: "Other", link: "assets/img/certificates/database-1.jpg" },
+    { name: "Python Basic", issuer: "HackerRank", category: "Other", link: "assets/img/certificates/code-1.pdf" },
+    { name: "NDG Linux Essentials", issuer: "Cisco", category: "Linux", link: "assets/img/certificates/linux-1.pdf" },
+    { name: "Vulnerability Management", issuer: "Qualys", category: "Security", link: "assets/img/certificates/cybersecurity-1.pdf" },
+    { name: "Network Security Associate 1", issuer: "Fortinet", category: "Security", link: "assets/img/certificates/cybersecurity-3.pdf" },
+    { name: "Information Security Associate", issuer: "SkillFront", category: "Security", link: "assets/img/certificates/linux-2.pdf" },
+    { name: "Introduction to Cybersecurity", issuer: "Cisco", category: "Security", link: "assets/img/certificates/linux-3.pdf" }
   ],
 
   /* --------------------------------------------------------------------------
